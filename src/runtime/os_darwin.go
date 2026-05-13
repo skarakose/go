@@ -484,6 +484,9 @@ func sysargs(argc int32, argv **byte) {
 
 	// strip "executable_path=" prefix if available, it's added after OS X 10.11.
 	executablePath = stringslite.TrimPrefix(executablePath, "executable_path=")
+	if len(executablePath) == 0 && argc > 0 {
+        executablePath = gostringnocopy(argv_index(argv, 0))
+    }
 }
 
 func signalM(mp *m, sig int) {
